@@ -1,0 +1,430 @@
+{
+  "info": {
+    "name": "API Gestion de Conférences Scientifiques (L3 ISIL)",
+    "_postman_id": "c6f0b9e2-2026-4d7a-9b34-conferenceapi01",
+    "description": "Collection Postman complète pour tester l'API REST Spring Boot de gestion de conférences scientifiques (utilisateurs, conférences, rôles par conférence, soumissions PDF, affectations, évaluations et règles métier).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "editeurId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "auteurId",
+      "value": "2",
+      "type": "string"
+    },
+    {
+      "key": "coAuteurId",
+      "value": "3",
+      "type": "string"
+    },
+    {
+      "key": "evaluateurId",
+      "value": "4",
+      "type": "string"
+    },
+    {
+      "key": "conferenceId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "soumissionId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Utilisateurs",
+      "item": [
+        {
+          "name": "Créer un éditeur",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Benali\",\n  \"prenom\": \"Karim\",\n  \"email\": \"karim.benali@univ.dz\",\n  \"motDePasse\": \"secret123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/utilisateurs", "host": ["{{baseUrl}}"], "path": ["api", "utilisateurs"] }
+          }
+        },
+        {
+          "name": "Créer un auteur",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Khelifi\",\n  \"prenom\": \"Amine\",\n  \"email\": \"amine.khelifi@univ.dz\",\n  \"motDePasse\": \"secret123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/utilisateurs", "host": ["{{baseUrl}}"], "path": ["api", "utilisateurs"] }
+          }
+        },
+        {
+          "name": "Créer un co-auteur",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Haddad\",\n  \"prenom\": \"Sara\",\n  \"email\": \"sara.haddad@univ.dz\",\n  \"motDePasse\": \"secret123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/utilisateurs", "host": ["{{baseUrl}}"], "path": ["api", "utilisateurs"] }
+          }
+        },
+        {
+          "name": "Créer un évaluateur",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Toumi\",\n  \"prenom\": \"Yacine\",\n  \"email\": \"yacine.toumi@univ.dz\",\n  \"motDePasse\": \"secret123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/utilisateurs", "host": ["{{baseUrl}}"], "path": ["api", "utilisateurs"] }
+          }
+        },
+        {
+          "name": "Lister tous les utilisateurs",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/utilisateurs", "host": ["{{baseUrl}}"], "path": ["api", "utilisateurs"] }
+          }
+        },
+        {
+          "name": "Consulter un utilisateur par ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/utilisateurs/{{editeurId}}", "host": ["{{baseUrl}}"], "path": ["api", "utilisateurs", "{{editeurId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Conférences",
+      "item": [
+        {
+          "name": "Créer une conférence",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titre\": \"Conférence Internationale IA 2027\",\n  \"dateDebut\": \"2027-05-10\",\n  \"dateFin\": \"2027-05-12\",\n  \"thematique\": \"Intelligence Artificielle\",\n  \"editeurId\": 1\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/conferences", "host": ["{{baseUrl}}"], "path": ["api", "conferences"] }
+          }
+        },
+        {
+          "name": "Lister toutes les conférences",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/conferences", "host": ["{{baseUrl}}"], "path": ["api", "conferences"] }
+          }
+        },
+        {
+          "name": "Consulter une conférence par ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/conferences/{{conferenceId}}", "host": ["{{baseUrl}}"], "path": ["api", "conferences", "{{conferenceId}}"] }
+          }
+        },
+        {
+          "name": "Modifier une conférence",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titre\": \"Conférence Internationale IA & Data 2027\",\n  \"dateDebut\": \"2027-05-10\",\n  \"dateFin\": \"2027-05-13\",\n  \"thematique\": \"IA et Science des Données\",\n  \"editeurId\": 1\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/conferences/{{conferenceId}}", "host": ["{{baseUrl}}"], "path": ["api", "conferences", "{{conferenceId}}"] }
+          }
+        },
+        {
+          "name": "Changer l'état d'une conférence",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"etat\": \"EN_EVALUATION\",\n  \"editeurId\": 1\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/conferences/{{conferenceId}}/etat", "host": ["{{baseUrl}}"], "path": ["api", "conferences", "{{conferenceId}}", "etat"] }
+          }
+        },
+        {
+          "name": "Supprimer une conférence",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/conferences/{{conferenceId}}?editeurId={{editeurId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "conferences", "{{conferenceId}}"],
+              "query": [{ "key": "editeurId", "value": "{{editeurId}}" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Rôles par conférence",
+      "item": [
+        {
+          "name": "Attribuer le rôle EVALUATEUR",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"utilisateurId\": 4,\n  \"role\": \"EVALUATEUR\",\n  \"editeurId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/conferences/{{conferenceId}}/roles",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "conferences", "{{conferenceId}}", "roles"]
+            }
+          }
+        },
+        {
+          "name": "Lister les rôles d'une conférence",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/conferences/{{conferenceId}}/roles",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "conferences", "{{conferenceId}}", "roles"]
+            }
+          }
+        },
+        {
+          "name": "Lister les rôles d'un utilisateur dans une conférence",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/conferences/{{conferenceId}}/roles/utilisateur/{{evaluateurId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "conferences", "{{conferenceId}}", "roles", "utilisateur", "{{evaluateurId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Soumissions",
+      "item": [
+        {
+          "name": "Soumettre un article (multipart PDF)",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "conferenceId", "value": "{{conferenceId}}", "type": "text" },
+                { "key": "auteurSoumetteurId", "value": "{{auteurId}}", "type": "text" },
+                { "key": "titre", "value": "Systèmes distribués résilients", "type": "text" },
+                { "key": "resume", "value": "Une approche pratique pour la tolérance aux pannes.", "type": "text" },
+                { "key": "auteursIds", "value": "{{coAuteurId}}", "type": "text" },
+                { "key": "fichierPdf", "type": "file", "src": "" }
+              ]
+            },
+            "url": { "raw": "{{baseUrl}}/api/soumissions", "host": ["{{baseUrl}}"], "path": ["api", "soumissions"] }
+          }
+        },
+        {
+          "name": "Lister les soumissions d'une conférence",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/conferences/{{conferenceId}}/soumissions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "conferences", "{{conferenceId}}", "soumissions"]
+            }
+          }
+        },
+        {
+          "name": "Consulter une soumission par ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/soumissions/{{soumissionId}}", "host": ["{{baseUrl}}"], "path": ["api", "soumissions", "{{soumissionId}}"] }
+          }
+        },
+        {
+          "name": "Télécharger le PDF d'une soumission",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/soumissions/{{soumissionId}}/pdf", "host": ["{{baseUrl}}"], "path": ["api", "soumissions", "{{soumissionId}}", "pdf"] }
+          }
+        },
+        {
+          "name": "Modifier une soumission",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titre\": \"Systèmes distribués résilients (v2)\",\n  \"resume\": \"Résumé mis à jour.\",\n  \"auteurId\": 2,\n  \"auteursIds\": [3]\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/soumissions/{{soumissionId}}", "host": ["{{baseUrl}}"], "path": ["api", "soumissions", "{{soumissionId}}"] }
+          }
+        },
+        {
+          "name": "Supprimer une soumission",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/soumissions/{{soumissionId}}?auteurId={{auteurId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "soumissions", "{{soumissionId}}"],
+              "query": [{ "key": "auteurId", "value": "{{auteurId}}" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Affectations",
+      "item": [
+        {
+          "name": "Affecter un évaluateur à une soumission",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"soumissionId\": 1,\n  \"evaluateurId\": 4,\n  \"editeurId\": 1\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/affectations", "host": ["{{baseUrl}}"], "path": ["api", "affectations"] }
+          }
+        },
+        {
+          "name": "Consulter les évaluateurs affectés à une soumission",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/affectations/soumission/{{soumissionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "affectations", "soumission", "{{soumissionId}}"]
+            }
+          }
+        },
+        {
+          "name": "Consulter les soumissions affectées à un évaluateur",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/affectations/evaluateur/{{evaluateurId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "affectations", "evaluateur", "{{evaluateurId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Évaluations",
+      "item": [
+        {
+          "name": "Évaluer une soumission",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"soumissionId\": 1,\n  \"evaluateurId\": 4,\n  \"note\": 8.5,\n  \"commentaires\": \"Bon travail, méthodologie claire et résultats convaincants.\",\n  \"avis\": \"ACCEPTEE\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/evaluations", "host": ["{{baseUrl}}"], "path": ["api", "evaluations"] }
+          }
+        },
+        {
+          "name": "Consulter les évaluations d'un évaluateur",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/evaluations/evaluateur/{{evaluateurId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "evaluations", "evaluateur", "{{evaluateurId}}"]
+            }
+          }
+        },
+        {
+          "name": "Consulter les évaluations d'une conférence (éditeur)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/evaluations/conference/{{conferenceId}}?editeurId={{editeurId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "evaluations", "conference", "{{conferenceId}}"],
+              "query": [{ "key": "editeurId", "value": "{{editeurId}}" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Tests des erreurs métier",
+      "item": [
+        {
+          "name": "Erreur 400 - Note invalide (> 10)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"soumissionId\": 1,\n  \"evaluateurId\": 4,\n  \"note\": 12.5,\n  \"commentaires\": \"Note invalide pour test.\",\n  \"avis\": \"ACCEPTEE\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/evaluations", "host": ["{{baseUrl}}"], "path": ["api", "evaluations"] }
+          }
+        },
+        {
+          "name": "Erreur 400 - Dates conférence invalides",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titre\": \"Conférence invalide\",\n  \"dateDebut\": \"2027-06-20\",\n  \"dateFin\": \"2027-06-10\",\n  \"thematique\": \"Test\",\n  \"editeurId\": 1\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/conferences", "host": ["{{baseUrl}}"], "path": ["api", "conferences"] }
+          }
+        }
+      ]
+    }
+  ]
+}
